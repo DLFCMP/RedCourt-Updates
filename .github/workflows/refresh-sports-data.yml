@@ -1,0 +1,43 @@
+name: Refresh Red Court sports data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 30 minutes. This keeps the free daily API quota under control.
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-sports-data
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out data repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch football and basketball events
+        env:
+          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+        run: python scripts/update_scores.py
+
+      - name: Publish cached events
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json
+          if git diff --cached --quiet; then
+            echo "No sports data changes to publish."
+          else
+            git commit -m "Refresh sports events cache"
+            git push
+          fi
