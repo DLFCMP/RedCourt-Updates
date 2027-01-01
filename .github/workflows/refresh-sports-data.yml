@@ -27,7 +27,7 @@ jobs:
 
       - name: Fetch football and basketball events
         env:
-          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+          API_SPORTS_KEY: ${{ secrets.API_KEY_APISPORTS }}
         run: python scripts/update_scores.py
 
       - name: Publish cached events
