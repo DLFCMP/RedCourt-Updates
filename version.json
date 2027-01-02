@@ -1,10 +1,10 @@
 {
   "app": "Red Court",
   "package": "com.dlfcmp.redcourt",
-  "version": "0.1.0",
-  "versionCode": 1,
+  "version": "0.6.38",
+  "versionCode": 38,
   "minFireOs": "Fire OS compatible with Android API 23 or later",
-  "releaseNotes": "Primera versión de desarrollo. Aún no publicada.",
+  "releaseNotes": "Actualización de Red Court",
   "apkUrl": "https://github.com/DLFCMP/RedCourt-Updates/releases/latest/download/RedCourt.apk",
   "mandatory": false
 }
